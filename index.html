@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instituto MD Estratégias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,600;0,700;0,800;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE autoridade em vendas: firme, próxima, didática; sóbria, sem gritar
+   IDEA a mesa de trabalho da Márcia: ela no notebook e as vendas acontecendo na tela (mensagens e venda fechada)
+   PICTURE topo: foto real dela no escritório, com notificações de WhatsApp e de venda fechada surgindo sobre a foto
+   COLOUR azul-marinho domina (#070e22 / #0c1834), azul royal como luz, laranja #EC611A só em botões e destaques; sem roxo
+   TYPE Inter Tight 800 nos títulos, Inter no texto
+   LAYOUT texto à esquerda e foto à direita; no celular: título, texto, botões e foto empilhados */
+:root{color-scheme:dark;--navy:#070e22;--navy2:#0c1834;--navy3:#14254b;--blue:#1f3fae;--or:#EC611A;--or2:#ff8a4c;--mute:#b9c3da;--dim:#8c98b3;--line:rgba(255,255,255,.12);--ink2:#0c1834;--mute2:#4a5670;--edge:#dde2ec}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--navy);color:#fff;font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.8vw,72px);font-weight:800}
+h2{font-size:clamp(32px,4.2vw,52px);font-weight:800}
+h3{font-size:21px;font-weight:700;line-height:1.2}
+p{margin:0}
+.band{padding-block:clamp(56px,8vw,110px);padding-inline:max(5vw,16px)}
+.in{max-width:1200px;margin:0 auto}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:62ch}
+.head{max-width:760px;margin-bottom:clamp(32px,4vw,48px)}
+.head .lead{margin-top:16px}
+.pill{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(236,97,26,.14);color:var(--or2);font-weight:600;font-size:14px;margin-bottom:16px}
+.light{background:#fff;color:var(--ink2)}
+.light .lead{color:var(--mute2)}
+.light .pill{background:#fff1e8;color:#b8470c}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 26px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid transparent;transition:transform .2s,box-shadow .2s,background .2s;overflow:hidden;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--or);color:#fff;box-shadow:0 10px 30px -10px rgba(236,97,26,.8)}
+.btn.pri::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:shine 4.5s 1.5s infinite}
+@keyframes shine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.btn.ghost{border-color:rgba(255,255,255,.4);color:#fff;background:transparent}
+.btn.ghost:hover{border-color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+nav{position:sticky;top:0;z-index:20;background:rgba(7,14,34,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 17px "Inter Tight",sans-serif}
+.brand img{width:42px;height:42px}
+.brand span{display:flex;flex-direction:column;line-height:1.2}
+.brand small{font:500 13px Inter;color:var(--or2)}
+.links{display:flex;gap:2px;flex-wrap:wrap}
+.links a{text-decoration:none;padding:10px 12px;border-radius:10px;font-size:15px;color:var(--mute)}
+.links a:hover{color:#fff;background:var(--navy3)}
+.links a.cta{background:var(--or);color:#fff;font-weight:600}
+.bar{position:absolute;left:0;bottom:-1px;height:2px;width:var(--p,0%);background:linear-gradient(90deg,var(--blue),var(--or))}
+.hero{position:relative;overflow:hidden;background:radial-gradient(55% 70% at 85% 30%,rgba(31,63,174,.45),transparent 65%),radial-gradient(40% 50% at 0% 100%,rgba(31,63,174,.25),transparent 70%),var(--navy);padding:clamp(40px,6vw,84px) max(5vw,16px) clamp(48px,6vw,88px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(38px,5vw,64px)}
+.swap{color:var(--or2);white-space:nowrap}
+.swap::after{content:"";display:inline-block;width:.07em;height:.85em;background:var(--or2);margin-left:.06em;vertical-align:-.06em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero .lead{margin-top:22px}
+.hero .row{margin-top:30px}
+.trust{display:flex;align-items:center;gap:14px;margin-top:30px;font-size:15px;color:var(--mute)}
+.trust b{color:#fff}
+.avs{display:flex;flex:none}
+.avs i{width:38px;height:38px;border-radius:50%;border:2px solid var(--navy);margin-left:-10px;display:grid;place-items:center;font:800 12px "Inter Tight";font-style:normal;color:#fff;background:linear-gradient(135deg,var(--or),var(--blue))}
+.avs i:first-child{margin-left:0}
+.shot{position:relative;margin:0;padding:0 0 0 clamp(0px,2vw,24px)}
+.shot::before{content:"";position:absolute;inset:-14px -14px 14px calc(clamp(0px,2vw,24px) + 14px);border:2px solid rgba(255,138,76,.55);border-radius:32px}
+.shot img{position:relative;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;border-radius:28px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.toast{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:#fff;color:var(--ink2);box-shadow:0 20px 40px -14px rgba(0,0,0,.55);font-size:14px;line-height:1.35;max-width:270px;animation:pop .6s ease both,float 6s ease-in-out infinite}
+.toast b{display:block;font:700 15px "Inter Tight"}
+.toast .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;font:800 16px "Inter Tight";color:#fff}
+.t1{top:8%;left:-6%;animation-delay:.6s,.6s}
+.t1 .ic{background:#1fa855}
+.sig{position:absolute;left:clamp(0px,2vw,24px);right:0;bottom:0;padding:48px 20px 18px;border-radius:0 0 28px 28px;background:linear-gradient(180deg,transparent,rgba(7,14,34,.92));font-size:14px;color:var(--mute)}
+.sig b{display:block;font:800 22px "Inter Tight";color:#fff}
+.t2{bottom:24%;right:-5%;animation-delay:1.4s,-2s}
+.t2 .ic{background:var(--or)}
+.t2 strong{color:#b8470c}
+@keyframes float{50%{transform:translateY(-10px)}}
+.dose{background:var(--navy2);border-block:1px solid var(--line);padding:22px max(5vw,16px)}
+.dose .in{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.dose .lbl{flex:none;font:700 14px Inter;color:var(--or2);padding:6px 14px;border-radius:999px;background:rgba(236,97,26,.14)}
+.dose q{flex:1;font:700 clamp(18px,2vw,24px)/1.3 "Inter Tight";quotes:"“" "”";transition:opacity .5s,transform .5s;min-width:240px}
+.dose q.out{opacity:0;transform:translateY(8px)}
+.dots{display:flex;gap:6px;flex:none}
+.dots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:#2b3d66;cursor:pointer;position:relative}
+.dots button::after{content:"";position:absolute;inset:-12px}
+.dots button[aria-current=true]{background:var(--or2);width:24px;border-radius:6px}
+
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.on{opacity:1;transform:none}
+.conv{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
+.toggle{display:inline-grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:999px;background:#eef1f7;margin-bottom:24px}
+.toggle button{min-height:46px;padding:10px 22px;border:0;border-radius:999px;background:transparent;font:600 16px Inter;color:var(--mute2);cursor:pointer;transition:background .25s,color .25s}
+.toggle button[aria-pressed=true]{background:var(--navy2);color:#fff}
+.toggle button.c[aria-pressed=true]{background:var(--or)}
+.stepsl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.stepsl li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border-radius:14px;border:1px solid var(--edge);transition:border-color .3s,background .3s,opacity .3s}
+.stepsl li i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:800 15px "Inter Tight";font-style:normal;background:#eef1f7;color:var(--mute2);transition:background .3s,color .3s}
+.stepsl li b{display:block;font:700 17px "Inter Tight"}
+.stepsl li span{font-size:15px;color:var(--mute2)}
+.stepsl li.on{border-color:var(--or);background:#fff7f2}
+.stepsl li.on i{background:var(--or);color:#fff}
+.pressure .stepsl li{opacity:.45}
+.verdict{margin-top:16px;font:700 18px/1.3 "Inter Tight";min-height:2.6em}
+.phone{width:min(100%,380px);margin-inline:auto;border-radius:40px;padding:12px;background:#0a1226;box-shadow:0 40px 70px -30px rgba(12,24,52,.7)}
+.screen{border-radius:30px;overflow:hidden;background:#e9e4dc;display:flex;flex-direction:column;height:560px}
+.wbar{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#0c1834;color:#fff}
+.wbar .av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--or),var(--blue));display:grid;place-items:center;font:800 14px "Inter Tight";flex:none}
+.wbar b{display:block;font-size:15px}
+.wbar small{color:var(--mute);font-size:13px}
+.msgs{flex:1;overflow-y:auto;padding:16px 12px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+.m{max-width:84%;padding:9px 12px 18px;border-radius:12px;font-size:15px;line-height:1.4;position:relative;color:#111;animation:pop .35s ease both}
+.m small{position:absolute;right:10px;bottom:3px;font-size:11px;color:#667}
+.m.in{align-self:flex-start;background:#fff;border-top-left-radius:4px}
+.m.out{align-self:flex-end;background:#d9fdd3;border-top-right-radius:4px}
+.m em{display:block;font-style:normal;font:700 11px Inter;color:#b8470c;margin-bottom:2px}
+.sys{align-self:center;font-size:13px;color:#445;background:rgba(255,255,255,.7);padding:4px 10px;border-radius:8px;animation:pop .35s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.typing{align-self:flex-start;background:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#99a;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-4px);opacity:.5}}
+.note{font-size:13px;color:var(--mute2);margin-top:10px;text-align:center}
+.mdc{position:relative;overflow:hidden;background:radial-gradient(50% 60% at 100% 0%,rgba(236,97,26,.25),transparent 60%),linear-gradient(180deg,var(--navy2),var(--navy))}
+.mdc h2 span{color:var(--or2)}
+.mdcg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,3vw,40px);align-items:stretch}
+.tabs{display:grid;gap:8px;align-content:start}
+.tabs button{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;text-align:left;min-height:56px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(20,37,75,.5);color:#fff;font:600 16px Inter;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
+.tabs button i{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--navy3);font:800 15px "Inter Tight";font-style:normal;color:var(--or2)}
+.tabs button:hover{transform:translateX(4px)}
+.tabs button[aria-selected=true]{background:var(--or);border-color:var(--or)}
+.tabs button[aria-selected=true] i{background:rgba(255,255,255,.2);color:#fff}
+.panel{border-radius:24px;padding:clamp(24px,3vw,40px);background:linear-gradient(150deg,var(--blue),var(--navy3) 75%);border:1px solid var(--line);display:flex;flex-direction:column;gap:16px;min-height:420px}
+.panel .k{font:800 clamp(28px,3.2vw,42px)/1.08 "Inter Tight";letter-spacing:-.02em}
+.panel p{color:#e2e8f5;font-size:17px}
+.panel .ex{margin-top:auto;padding:16px 18px;border-radius:16px;background:rgba(7,14,34,.5);border-left:4px solid var(--or)}
+.panel .ex small{display:block;color:var(--or2);font-weight:600;font-size:13px;margin-bottom:4px}
+.panel.fade{animation:pop .35s ease both}
+.funnel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:clamp(28px,4vw,44px)}
+.funnel div{position:relative;color:#fff;padding:18px 16px;border-radius:16px;background:var(--navy3);text-align:center;font:700 18px "Inter Tight"}
+.funnel div small{display:block;font:500 13px Inter;color:var(--mute);margin-top:4px}
+.funnel div:last-child{background:var(--or)}
+.funnel div:last-child small{color:#fff}
+.funnel div:not(:last-child)::after{content:"";position:absolute;right:-8px;top:50%;width:8px;height:2px;background:var(--or2)}
+.mdc .row{margin-top:32px}
+.fits{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:clamp(24px,3vw,36px)}
+.fits span{font-weight:600;color:var(--mute);margin-right:4px}
+.fits i{font-style:normal;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(20,37,75,.6);font-size:15px}
+.jor{margin-top:clamp(40px,5vw,64px);padding:clamp(22px,3vw,40px);border-radius:28px;background:#f4f6fa;border:1px solid var(--edge)}
+.jt{font-size:clamp(26px,3vw,36px);font-weight:800}
+.jl{color:var(--mute2);margin-top:10px;max-width:62ch}
+.jsteps{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:28px}
+.jsteps::before{content:"";position:absolute;left:10%;right:10%;top:27px;height:3px;background:linear-gradient(90deg,var(--or) var(--jp,0%),#d5dbe7 var(--jp,0%));transition:background .4s}
+.jsteps button{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 4px 6px;border:0;background:none;cursor:pointer;font:700 15px "Inter Tight";color:var(--mute2);min-height:44px}
+.jsteps button i{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:800 20px "Inter Tight";font-style:normal;background:#fff;border:3px solid #d5dbe7;color:var(--mute2);transition:all .3s}
+.jsteps button.done i{border-color:var(--or);color:#b8470c}
+.jsteps button[aria-selected=true]{color:var(--ink2)}
+.jsteps button[aria-selected=true] i{background:var(--or);border-color:var(--or);color:#fff;transform:scale(1.1)}
+.jcard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px;animation:pop .35s ease both}
+.jcard div{padding:18px 20px;border-radius:18px;background:#fff;border:1px solid var(--edge)}
+.jcard small{display:block;font:600 13px Inter;color:var(--mute2);margin-bottom:4px}
+.jcard p{font:700 18px/1.35 "Inter Tight"}
+.jcard .q{grid-column:1/-1;background:var(--navy2);border-color:var(--navy2);color:#fff}
+.jcard .q small{color:var(--or2)}
+.jcard .q p{font-size:clamp(20px,2.2vw,26px)}
+.jcard .bad{border-left:4px solid #e2483d}
+.jcard .ok{border-left:4px solid var(--or)}
+.funnelt{margin:clamp(32px,4vw,48px) 0 0;font:700 18px "Inter Tight"}
+.funnelt+.funnel{margin-top:14px}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.ctl{display:grid;gap:22px;padding:clamp(22px,3vw,32px);border-radius:24px;border:1px solid var(--edge);background:#f7f8fb}
+.ctl label{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:16px}
+.ctl label output{font:800 18px "Inter Tight";color:#b8470c;white-space:nowrap}
+.ctl .hint{font-size:14px;color:var(--mute2);margin-top:2px}
+input[type=range]{width:100%;height:44px;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--or) var(--v,50%),#dde2ec var(--v,50%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--or) var(--v,50%),#dde2ec var(--v,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#fff;border:4px solid var(--or);box-shadow:0 4px 10px rgba(0,0,0,.2)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--or)}
+.res{border-radius:24px;padding:clamp(22px,3vw,32px);background:var(--navy2);color:#fff;display:grid;gap:18px}
+.now{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.now div{padding:16px;border-radius:16px;background:var(--navy3)}
+.now b{display:block;font:800 clamp(24px,3vw,34px)/1.1 "Inter Tight";white-space:nowrap}
+.now small{color:var(--mute);font-size:14px}
+.res h3{font-size:19px}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.opt.win{border-color:var(--or);background:rgba(236,97,26,.14)}
+.opt span{font-size:15px;color:var(--mute)}
+.opt b{font:800 21px "Inter Tight";white-space:nowrap;text-align:right}
+.insight{font:700 18px/1.35 "Inter Tight"}
+.insight em{color:var(--or2);font-style:normal}
+.sample{font-size:13px;color:var(--mute2);margin-top:12px}
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.qcard{border-radius:24px;padding:clamp(22px,3vw,36px);background:var(--navy2);border:1px solid var(--line);min-height:400px;display:flex;flex-direction:column;gap:18px}
+.prog{height:8px;border-radius:8px;background:var(--navy3);overflow:hidden}
+.prog i{display:block;height:100%;width:var(--w,0%);background:linear-gradient(90deg,var(--blue),var(--or));transition:width .4s}
+.qn{font-size:14px;color:var(--mute)}
+.qt{font:700 clamp(22px,2.4vw,28px)/1.25 "Inter Tight";min-height:2.6em}
+.ans{display:grid;gap:10px}
+.ans button{min-height:54px;padding:12px 18px;border-radius:14px;border:1px solid var(--line);background:var(--navy3);color:#fff;font:600 17px Inter;text-align:left;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.ans button:hover{border-color:var(--or2);transform:translateX(4px)}
+.back{align-self:flex-start;background:none;border:0;color:var(--mute);font:500 15px Inter;cursor:pointer;min-height:44px;padding:0}
+.back:hover{color:#fff}
+.bars{display:grid;gap:12px}
+.bars div{display:grid;grid-template-columns:130px minmax(0,1fr) 44px;gap:12px;align-items:center;font-size:15px}
+.bars div span:nth-child(2){height:12px;border-radius:12px;background:var(--navy3);overflow:hidden}
+.bars div span:nth-child(2) i{display:block;height:100%;width:var(--w);background:var(--or2)}
+.bars div.low span:nth-child(2) i{background:#ff5a5a}
+.bars div b{text-align:right;font-variant-numeric:tabular-nums}
+.rtitle{font:800 clamp(24px,2.8vw,32px)/1.15 "Inter Tight"}
+.rtitle span{color:var(--or2)}
+.side{display:grid;gap:14px}
+.side div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;padding:16px;border-radius:16px;background:rgba(20,37,75,.5);border:1px solid var(--line)}
+.side i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(236,97,26,.15);color:var(--or2);font:800 18px "Inter Tight";font-style:normal}
+.side p{color:var(--mute);font-size:15px}
+.side b{color:#fff;display:block;font-size:16px}
+.dz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.dz article{padding:26px 22px;border-radius:22px;border:1px solid var(--edge);background:#fff;transition:transform .3s,box-shadow .3s,border-color .3s}
+.dz article:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(12,24,52,.35);border-color:var(--or)}
+.dz .l{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:800 26px "Inter Tight";background:var(--navy2);color:#fff;margin-bottom:16px}
+.dz article:last-child .l{background:var(--or)}
+.dz h3 small{display:block;font:500 14px Inter;color:#b8470c;margin-top:4px;letter-spacing:0}
+.dz p{color:var(--mute2);font-size:15px;margin-top:10px}
+.ph{margin:0;position:relative;border-radius:28px;overflow:hidden;box-shadow:0 40px 70px -30px rgba(0,0,0,.7)}
+.ph img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.ph figcaption{position:absolute;left:14px;right:14px;bottom:14px;padding:12px 16px;border-radius:14px;background:rgba(7,14,34,.85);font-size:14px;color:var(--mute)}
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}
+.pts div{padding:16px;border-radius:16px;background:var(--navy2);border:1px solid var(--line);font-size:14px;color:var(--mute)}
+.pts b{display:block;font:800 20px "Inter Tight";color:var(--or2)}
+.about{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
+.about .lead+.lead{margin-top:14px}
+.quote{font:italic 700 clamp(22px,2.6vw,30px)/1.25 "Inter Tight";border-left:4px solid var(--or);padding-left:20px;margin-top:26px}
+.trio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.trio div{padding:22px;border-radius:18px;background:var(--navy2);border:1px solid var(--line)}
+.trio b{display:block;font:800 22px/1.15 "Inter Tight";color:var(--or2);margin-bottom:6px}
+.trio p{font-size:15px;color:var(--mute)}
+.trio div:first-child{grid-column:1/-1;background:linear-gradient(135deg,var(--blue),var(--navy3))}
+.trio div:first-child b{color:#fff}
+.trio div:first-child p{color:#e2e8f5}
+.offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.of{--x:50%;--y:50%;position:relative;border-radius:24px;padding:26px 22px;background:radial-gradient(360px circle at var(--x) var(--y),rgba(236,97,26,.16),transparent 45%),var(--navy2);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px;transition:transform .3s,border-color .3s}
+.of:hover{transform:translateY(-4px);border-color:rgba(255,138,76,.5)}
+.of.star{background:radial-gradient(360px circle at var(--x) var(--y),rgba(255,255,255,.14),transparent 45%),linear-gradient(150deg,var(--blue),var(--navy3) 75%)}
+.of .tag{align-self:flex-start;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.14)}
+.of .big{font:800 34px/1 "Inter Tight";color:var(--or2)}
+.of p{color:var(--mute);font-size:15px}
+.of.star p{color:#e2e8f5}
+.of a{margin-top:auto;font-weight:600;color:var(--or2);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.of.star a{color:#fff}
+.of a:hover{text-decoration:underline}
+.dep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.dep figure{margin:0;padding:26px;border-radius:22px;background:var(--navy2);border:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.stars{color:var(--or2);letter-spacing:3px;font-size:18px}
+.dep blockquote{margin:0;font-size:17px;flex:1}
+.dep figcaption{display:flex;gap:12px;align-items:center}
+.ava{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:800 17px "Inter Tight";background:linear-gradient(135deg,var(--or),var(--blue));flex:none}
+.dep figcaption b{display:block}
+.dep figcaption span{color:var(--dim);font-size:14px}
+.aluna{background:linear-gradient(180deg,var(--navy2),var(--navy))}
+.ag{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,3vw,40px);align-items:start}
+.asteps{display:grid;gap:14px}
+.ast{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;padding:22px;border-radius:20px;background:rgba(20,37,75,.55);border:1px solid var(--line)}
+.ast i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:800 20px "Inter Tight";font-style:normal;background:var(--or);color:#fff}
+.ast p{color:var(--mute);margin:6px 0 0}
+.ast .btn{margin-top:14px}
+.dash{border-radius:24px;background:#fff;color:var(--ink2);padding:clamp(20px,2.4vw,28px);box-shadow:0 40px 70px -30px rgba(0,0,0,.7)}
+.dtop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.dtop b{font:800 22px "Inter Tight"}
+.dtop span{font-size:13px;color:var(--mute2)}
+.drow{display:grid;grid-template-columns:minmax(0,1fr) 64px 64px;gap:8px;padding:12px 0;border-bottom:1px solid var(--edge);font-size:15px;align-items:center}
+.drow span:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.drow b{color:#b8470c;font:800 18px "Inter Tight"}
+.dh{font-size:13px;color:var(--mute2);padding-top:0}
+.dbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:18px;font-size:14px}
+.dbar div{height:10px;border-radius:10px;background:#eef1f7;overflow:hidden}
+.dbar i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--blue),var(--or))}
+.dnote{font-size:13px;color:var(--mute2);margin-top:14px}
+.faq{display:grid;gap:10px;max-width:860px}
+.faq details{border-radius:16px;border:1px solid var(--edge);background:#fff;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:18px 54px 18px 20px;font:700 18px/1.3 "Inter Tight";position:relative;min-height:56px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font:700 26px Inter;color:var(--or);transition:transform .3s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq details p{padding:0 20px 20px;color:var(--mute2)}
+.contact{background:radial-gradient(60% 80% at 100% 100%,rgba(236,97,26,.22),transparent 60%),radial-gradient(60% 70% at 0% 0%,rgba(31,63,174,.35),transparent 60%),var(--navy)}
+.contact .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.ch{display:grid;gap:12px}
+.ch a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;border-radius:18px;background:rgba(20,37,75,.8);border:1px solid var(--line);text-decoration:none;min-height:72px;transition:transform .2s,border-color .2s}
+.ch a:hover{transform:translateX(6px);border-color:var(--or2)}
+.ch b{font:700 19px "Inter Tight"}
+.ch span{color:var(--mute);font-size:15px;overflow-wrap:anywhere;text-align:right}
+footer{background:#040915;color:var(--dim);font-size:14px;padding:28px max(5vw,16px) 96px}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer img{width:32px;height:32px}
+footer .brand{color:#fff}
+.wa{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:18px;z-index:30;display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:999px;background:#1fa855;color:#fff;font-weight:600;text-decoration:none;box-shadow:0 12px 30px -8px rgba(0,0,0,.6)}
+.wa::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #1fa855;animation:ping 2.4s infinite}
+@keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(1.35);opacity:0}}
+.wa svg{width:22px;height:22px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html,.msgs{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+@media (max-width:980px){
+.offers{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dz{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dep{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:860px){
+.about,.contact .grid,.conv,.mdcg,.sim,.quiz,.ag{grid-template-columns:minmax(0,1fr)}
+.hero .in{grid-template-columns:minmax(0,1fr)}
+.shot{max-width:520px;margin-inline:auto;width:100%}
+.ph{max-width:520px}
+.links a:not(.cta){display:none}
+.panel{min-height:0}
+.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+.offers,.dz,.tabs,.pts,.jcard{grid-template-columns:minmax(0,1fr)}
+.jsteps button{font-size:0;gap:0}
+.jsteps button i{width:44px;height:44px;font-size:17px}
+.jsteps::before{top:21px}
+.brand small{display:none}
+.funnel{grid-template-columns:repeat(2,minmax(0,1fr))}
+.funnel div::after{display:none}
+.brand{font-size:0;gap:0}
+.t1{left:-2%}.t2{right:-2%}
+.toast{max-width:230px;font-size:13px}
+.hero .btn{width:100%}
+.dose q{min-width:0;flex-basis:100%}
+.screen{height:500px}
+.bars div{grid-template-columns:100px minmax(0,1fr) 40px}
+.ch a{flex-wrap:wrap}.ch span{text-align:left}
+.wa span{display:none}.wa{padding:14px}
+.toggle{display:grid;width:100%}
+.opt{grid-template-columns:minmax(0,1fr)}.opt b{text-align:left}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<nav aria-label="Principal">
+  <div class="in">
+    <a class="brand" href="#inicio"><img src="logo.png" alt=""><span>Instituto MD Estratégias<small>Transformando ideias em resultados</small></span></a>
+    <div class="links">
+      <a href="#conducao">Condução</a>
+      <a href="#mdcommerce">MD Commerce</a>
+      <a href="#simulador">Simulador</a>
+      <a href="#diagnostico">Diagnóstico</a>
+      <a href="#trabalhar">Mentorias</a>
+      <a href="#aluna">Área da Aluna</a>
+      <a class="cta" href="#contato">Fale comigo</a>
+    </div>
+  </div>
+  <div class="bar" id="bar"></div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="in">
+    <div>
+      <span class="pill">Márcia Dorneles · Mentora estrategista</span>
+      <h1>Seu negócio não precisa de mais curtidas. Precisa de <span class="swap" id="swap">vendas</span></h1>
+      <p class="lead">Sou Márcia Dorneles, mentora estrategista e fundadora do Instituto MD Estratégias. Ensino empreendedores a conduzir a cliente da primeira conversa até a compra, com método, roteiro e números. Sem pressão, sem fórmula mágica.</p>
+      <div class="row">
+        <a class="btn pri" href="#diagnostico">Fazer meu diagnóstico de vendas</a>
+        <a class="btn ghost" href="#mdcommerce">Conhecer a MD Commerce</a>
+      </div>
+      <div class="trust"><span class="avs"><i>MC</i><i>NA</i><i>ML</i></span><span><b>Clientes reais</b> contam a transformação. <a href="#depoimentos" style="color:var(--or2)">Ver depoimentos</a></span></div>
+    </div>
+    <figure class="shot">
+      <img src="marcia-escritorio.jpg" alt="Márcia Dorneles trabalhando no notebook em seu escritório">
+      <div class="toast t1" aria-hidden="true"><span class="ic">W</span><span><b>Juliana</b>Quero! Pode ser quinta?</span></div>
+      <div class="sig"><b>Márcia Dorneles</b>Mentora estrategista · Transformando ideias em resultados</div>
+      <div class="toast t2" aria-hidden="true"><span class="ic">✓</span><span><b>Venda fechada</b>Conduzida, <strong>sem pressão</strong></span></div>
+    </figure>
+  </div>
+</header>
+
+<div class="dose" aria-label="Dose Estratégica">
+  <div class="in">
+    <span class="lbl">Dose Estratégica</span>
+    <q id="dq">Venda não é pressão. Venda é condução.</q>
+    <div class="dots" id="dots" aria-label="Escolher frase"></div>
+  </div>
+</div>
+
+<section class="band light" id="conducao">
+  <div class="in conv">
+    <div class="rv" id="convtxt">
+      <span class="pill">Veja na prática</span>
+      <h2>A mesma cliente. Duas conversas. Dois resultados.</h2>
+      <p class="lead" style="margin-top:16px">A maioria das vendas de pequenos negócios acontece no WhatsApp. É ali que se ganha ou se perde a cliente. Aperte os botões e compare.</p>
+      <div style="margin-top:26px">
+        <div class="toggle" role="group" aria-label="Escolha a conversa">
+          <button type="button" id="bP" aria-pressed="false">Com pressão</button>
+          <button type="button" id="bC" class="c" aria-pressed="true">Com condução</button>
+        </div>
+        <ol class="stepsl" id="stepsl">
+          <li><i>1</i><div><b>Acolher</b><span>Responder rápido, pelo nome, em tom próximo.</span></div></li>
+          <li><i>2</i><div><b>Entender</b><span>Perguntar antes de oferecer qualquer coisa.</span></div></li>
+          <li><i>3</i><div><b>Conectar a solução à dor</b><span>Mostrar como a oferta resolve o que ela disse.</span></div></li>
+          <li><i>4</i><div><b>Apresentar a oferta</b><span>O que inclui, preço e condição, sem rodeios.</span></div></li>
+          <li><i>5</i><div><b>Convidar para a decisão</b><span>Uma pergunta que leva ao próximo passo.</span></div></li>
+        </ol>
+        <p class="verdict" id="verdict"></p>
+      </div>
+    </div>
+    <div class="rv">
+      <div class="phone">
+        <div class="screen">
+          <div class="wbar"><span class="av">J</span><div><b>Juliana</b><small id="wstat">online</small></div></div>
+          <div class="msgs" id="msgs" aria-live="polite"></div>
+        </div>
+      </div>
+      <p class="note">Conversa de exemplo, seguindo o roteiro DZAR de atendimento ensinado na Mentoria.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band mdc" id="mdcommerce">
+  <div class="in">
+    <div class="head rv">
+      <span class="pill">MD Commerce</span>
+      <h2>Campanhas de vendas e lives comerciais <span>para empresas e marcas</span>.</h2>
+      <p class="lead">A MD Commerce é a frente do Instituto dedicada a campanhas de vendas. A sua empresa me contrata, eu avalio a realidade do negócio junto com você e desenvolvo a estratégia da campanha. E se ninguém da equipe quiser aparecer, eu mesma apresento a live. Clique em cada etapa e veja como funciona.</p>
+    </div>
+    <div class="mdcg rv">
+      <div class="tabs" role="tablist" id="tabs" aria-label="Etapas da MD Commerce"></div>
+      <div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
+    </div>
+    <div class="fits rv"><span>Ideal para</span><i>Lançamento de produto</i><i>Apresentação de marca</i><i>Campanhas de datas especiais</i><i>Empresas que querem vender ao vivo</i><i>Quem tem vergonha de aparecer</i></div>
+    <div class="row rv">
+      <a class="btn pri" href="https://wa.me/5534991506632?text=Ol%C3%A1%2C%20M%C3%A1rcia!%20Tenho%20uma%20empresa%20e%20quero%20uma%20campanha%20de%20vendas%20com%20a%20MD%20Commerce." target="_blank" rel="noopener">Quero uma campanha para a minha empresa</a>
+    </div>
+  </div>
+</section>
+
+<section class="band light" id="simulador">
+  <div class="in">
+    <div class="head rv">
+      <span class="pill">Simulador de vendas</span>
+      <h2>Você precisa de mais seguidores ou de mais condução?</h2>
+      <p class="lead">Coloque os números do seu negócio e veja o que pesa mais para chegar à sua meta: mais pessoas te procurando, ou vender melhor para quem já procura.</p>
+    </div>
+    <div class="sim rv">
+      <div>
+        <div class="ctl">
+          <div><label for="r1">Pessoas que te chamam por mês <output id="o1"></output></label><input type="range" id="r1" min="5" max="300" step="5" value="40"><p class="hint">Conversas reais: WhatsApp, direct, indicação.</p></div>
+          <div><label for="r2">De cada 100, quantas compram <output id="o2"></output></label><input type="range" id="r2" min="1" max="60" step="1" value="10"><p class="hint">Sua taxa de fechamento hoje.</p></div>
+          <div><label for="r3">Valor médio de cada venda <output id="o3"></output></label><input type="range" id="r3" min="50" max="3000" step="10" value="300"></div>
+          <div><label for="r4">Quanto a mais quer faturar por mês <output id="o4"></output></label><input type="range" id="r4" min="500" max="20000" step="500" value="3000"></div>
+        </div>
+        <p class="sample">Os números iniciais são só um exemplo. Mexa à vontade.</p>
+      </div>
+      <div class="res" aria-live="polite">
+        <div class="now">
+          <div><small>Vendas por mês hoje</small><b id="v1"></b></div>
+          <div><small>Faturamento hoje</small><b id="v2"></b></div>
+        </div>
+        <h3>Para chegar à meta, você precisaria de:</h3>
+        <div class="opt" id="optA"><span>Mais pessoas te chamando, vendendo do mesmo jeito</span><b id="a1"></b></div>
+        <div class="opt" id="optB"><span>As mesmas conversas, conduzindo melhor</span><b id="b1"></b></div>
+        <p class="insight" id="ins"></p>
+        <a class="btn pri" id="simcta" href="#contato" target="_blank" rel="noopener">Quero um plano para bater essa meta</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="diagnostico">
+  <div class="in quiz">
+    <div class="rv">
+      <span class="pill">Diagnóstico de vendas · 2 minutos</span>
+      <h2>Descubra onde a sua venda está travando</h2>
+      <p class="lead" style="margin-top:16px">Seis perguntas rápidas, baseadas no Método DZAR. No final você vê o seu ponto de trava e o caminho que eu recomendo para você.</p>
+      <div class="side" style="margin-top:28px">
+        <div><i>D</i><p><b>Clareza</b>Você sabe o que vende e para quem?</p></div>
+        <div><i>Z</i><p><b>Direção</b>Está no canal certo para a sua realidade?</p></div>
+        <div><i>A</i><p><b>Ação estratégica</b>Sua oferta e sua conversa levam à compra?</p></div>
+        <div><i>R</i><p><b>Resultado</b>Você mede o que está funcionando?</p></div>
+      </div>
+    </div>
+    <div class="qcard rv" id="quiz" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band light" id="metodo">
+  <div class="in">
+    <div class="head rv">
+      <span class="pill">Método DZAR</span>
+      <h2>Do zero ao resultado, em quatro passos</h2>
+      <p class="lead">A metodologia por trás de tudo o que faço. Prática, direta e aplicável em qualquer nicho, para quem vende produto ou serviço.</p>
+    </div>
+    <div class="dz">
+      <article class="rv"><div class="l">D</div><h3>Clareza<small>Onde você está agora?</small></h3><p>O que você vende, para quem, e qual transformação entrega. Sem ilusão.</p></article>
+      <article class="rv"><div class="l">Z</div><h3>Direção<small>Zerar o ruído</small></h3><p>Cortar o que dispersa, desmontar as travas e escolher o canal que faz sentido.</p></article>
+      <article class="rv"><div class="l">A</div><h3>Ação estratégica<small>Posicionamento e vendas</small></h3><p>Mensagem, oferta clara, jornada da cliente e a conversa que conduz à compra.</p></article>
+      <article class="rv"><div class="l">R</div><h3>Resultado<small>A virada</small></h3><p>Executar, acompanhar os números, analisar e ajustar. Você contra você mesma.</p></article>
+    </div>
+    <div class="jor rv" id="jornada">
+      <h3 class="jt">A jornada da sua cliente</h3>
+      <p class="jl">Antes de pensar em como vender, é preciso entender como a sua cliente compra. Clique em cada momento e veja onde a venda escapa.</p>
+      <div class="jsteps" id="jsteps" role="tablist" aria-label="Momentos da jornada"></div>
+      <div class="jcard" id="jcard" role="tabpanel" aria-live="polite"></div>
+    </div>
+    <p class="funnelt rv">Jornada e funil são o mesmo caminho visto dos dois lados. A jornada é o que a cliente vive; o Funil DZAR é o que você faz em cada etapa:</p>
+    <div class="funnel rv" aria-label="Funil DZAR">
+      <div>Conectar<small>ela te conhece</small></div>
+      <div>Confiança<small>ela acredita em você</small></div>
+      <div>Vender<small>ela compra</small></div>
+      <div>Indicação<small>ela traz outras</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sobre">
+  <div class="in about">
+    <figure class="ph rv"><img src="marcia-escritorio.jpg" alt="Márcia Dorneles trabalhando no notebook em seu escritório"><figcaption>“Coisas boas acontecem aqui.” O escritório do Instituto MD Estratégias.</figcaption></figure>
+    <div class="rv">
+      <span class="pill">Quem sou · Márcia Dorneles, mentora estrategista</span>
+      <h2>Sonhadora, sim. Mas quem me contrata quer vender. E é isso que eu entrego.</h2>
+      <p class="lead" style="margin-top:20px">Olá, sou Márcia Dorneles, mentora de vendas e fundadora do Instituto MD Estratégias. Transformo ideias em estratégias que geram resultado.</p>
+      <p class="lead">Minha base é comercial. Olho para o negócio inteiro, encontro onde a venda está escapando e construo com você um caminho que faz sentido para a sua realidade. Crescer no digital com verdade, leveza e autoridade.</p>
+      <p class="quote">“Venda não é pressão. Venda é condução.”</p>
+      <div class="pts"><div><b>Oferta</b>clara e fácil de comprar</div><div><b>Conversa</b>que conduz à decisão</div><div><b>Números</b>acompanhados mês a mês</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="trabalhar" style="padding-top:0">
+  <div class="in">
+    <div class="head rv">
+      <span class="pill">Como trabalhar comigo</span>
+      <h2>Escolha o ponto de partida certo para você</h2>
+    </div>
+    <div class="offers">
+      <article class="of star rv"><span class="tag">Transformação completa</span><h3>Mentoria DZAR</h3><p class="big">6 meses</p><p>Um encontro por mês. Clareza, posicionamento, oferta, jornada da cliente, atendimento e objeções: três meses construindo a base, três executando e medindo comigo ao lado.</p><a href="https://wa.me/5534991506632?text=Ol%C3%A1%2C%20M%C3%A1rcia!%20Quero%20saber%20mais%20sobre%20a%20Mentoria%20DZAR." target="_blank" rel="noopener">Quero entrar na mentoria →</a></article>
+      <article class="of rv"><span class="tag">Para empresas e marcas</span><h3>MD Commerce</h3><p class="big">Lives</p><p>Campanhas de vendas e lives comerciais. Eu avalio, crio a estratégia e, se precisar, apresento ao vivo.</p><a href="https://wa.me/5534991506632?text=Ol%C3%A1%2C%20M%C3%A1rcia!%20Quero%20saber%20sobre%20a%20MD%20Commerce%20para%20minha%20empresa." target="_blank" rel="noopener">Quero uma campanha →</a></article>
+      <article class="of rv"><span class="tag">Porta de entrada</span><h3>Mesa Estratégica</h3><p class="big">3 horas</p><p>Da ideia travada ao plano que vende. Uma sessão intensiva para destravar uma ideia específica.</p><a href="https://wa.me/5534991506632?text=Ol%C3%A1%2C%20M%C3%A1rcia!%20Quero%20saber%20sobre%20a%20Mesa%20Estrat%C3%A9gica." target="_blank" rel="noopener">Quero a Mesa →</a></article>
+      <article class="of rv"><span class="tag">Acompanhamento</span><h3>Consultoria</h3><p class="big">30 dias</p><p>Suporte diário por 30 dias para resolver um ponto específico das suas vendas.</p><a href="https://wa.me/5534991506632?text=Ol%C3%A1%2C%20M%C3%A1rcia!%20Quero%20saber%20sobre%20a%20consultoria%20de%2030%20dias." target="_blank" rel="noopener">Saber mais →</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="depoimentos" style="padding-top:0">
+  <div class="in">
+    <div class="head rv">
+      <span class="pill">Quem já viveu</span>
+      <h2>O que dizem as clientes</h2>
+    </div>
+    <div class="dep">
+      <figure class="rv"><div class="stars" aria-label="5 estrelas">★★★★★</div><blockquote>A melhor decisão que já tive! A consultoria me posicionou de forma estratégica. Recomendo!</blockquote><figcaption><span class="ava">MC</span><div><b>Miriam Costa</b><span>Palestrante</span></div></figcaption></figure>
+      <figure class="rv"><div class="stars" aria-label="5 estrelas">★★★★★</div><blockquote>Experiência transformadora! A mentoria desenvolveu estratégias que trouxeram crescimento e escala para meu negócio. Recomendo!</blockquote><figcaption><span class="ava">NA</span><div><b>Náubia Andrade</b><span>Consultora de imagem</span></div></figcaption></figure>
+      <figure class="rv"><div class="stars" aria-label="5 estrelas">★★★★★</div><blockquote>Incrível! Desenvolvimento de liderança com empatia e acolhimento. Melhorias no ambiente e resultados visíveis. Recomendo!</blockquote><figcaption><span class="ava">ML</span><div><b>Mirian Lima</b><span>Consultora de cachos</span></div></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band aluna" id="aluna">
+  <div class="in">
+    <div class="head rv">
+      <span class="pill">Área da Aluna</span>
+      <h2>Sua jornada na Mentoria DZAR, do primeiro passo ao resultado</h2>
+      <p class="lead">Já é aluna ou vai começar agora? Aqui você faz o seu Mapa Estratégico e acompanha a sua evolução, mês a mês.</p>
+    </div>
+    <div class="ag">
+      <div class="asteps">
+        <article class="ast rv"><i>1</i><div><h3>Preencha o seu Mapa Estratégico</h3><p>É o primeiro passo da mentoria. Com ele eu entendo onde você está, o que te trava e aonde quer chegar.</p><a class="btn pri" href="https://docs.google.com/forms/d/e/1FAIpQLScwiGsAdheMfkd5KWdSdfjzUCa9kT2KEor1LBy3G7suYh1u2Q/viewform" target="_blank" rel="noopener">Fazer meu Mapa Estratégico</a></div></article>
+        <article class="ast rv"><i>2</i><div><h3>Receba o seu Painel DZAR</h3><p>No primeiro encontro registramos o seu ponto de partida. Você recebe pelo WhatsApp o link do seu painel, que é só seu.</p></div></article>
+        <article class="ast rv"><i>3</i><div><h3>Acompanhe o seu andamento</h3><p>Abra o seu painel quando quiser e veja a evolução dos seus números. Você comparada com você mesma.</p><a class="btn ghost" href="https://wa.me/5534991506632?text=Ol%C3%A1%2C%20M%C3%A1rcia!%20Sou%20aluna%20e%20preciso%20do%20link%20do%20meu%20Painel%20DZAR." target="_blank" rel="noopener">Pedir o link do meu painel</a></div></article>
+      </div>
+      <div class="dash rv" aria-label="Exemplo de Painel DZAR">
+        <div class="dtop"><b>Painel DZAR</b><span>Carteira DZAR · exemplo</span></div>
+        <div class="drow dh"><span>Indicador</span><span>1º mês</span><span>6º mês</span></div>
+        <div class="drow"><span>Clientes ativas</span><span>4</span><span><b>11</b></span></div>
+        <div class="drow"><span>Novas clientes no mês</span><span>1</span><span><b>4</b></span></div>
+        <div class="drow"><span>Voltaram a comprar</span><span>0</span><span><b>3</b></span></div>
+        <div class="drow"><span>Indicações recebidas</span><span>0</span><span><b>2</b></span></div>
+        <div class="dbar"><span>Meta do 6º mês</span><div><i style="--w:82%"></i></div><b>82%</b></div>
+        <p class="dnote">Números ilustrativos. O seu painel mostra os seus dados reais.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band light" id="duvidas">
+  <div class="in">
+    <div class="head rv">
+      <span class="pill">Dúvidas comuns</span>
+      <h2>Antes de você me chamar</h2>
+    </div>
+    <div class="faq rv">
+      <details><summary>Preciso ter muitos seguidores para vender?</summary><p>Não. Audiência e clientela são coisas diferentes. Muitas vendas de pequenos negócios vêm de poucas conversas bem conduzidas. O simulador acima mostra isso com os seus números.</p></details>
+      <details><summary>Serve para quem vende serviço, e não produto?</summary><p>Sim. O Método DZAR tem caminhos para quem vende produto e para quem vende serviço, com exemplos dos dois.</p></details>
+      <details><summary>Já tentei de tudo e nada funcionou. O que muda aqui?</summary><p>Aqui você não recebe uma fórmula pronta. A gente descobre onde a sua venda está travando, decide o que fazer e acompanha os números para ajustar. Passe de mágica não existe; método, execução e ajuste existem.</p></details>
+      <details><summary>Tenho uma empresa e quero vender ao vivo, mas ninguém gosta de aparecer. E agora?</summary><p>É para isso que existe a MD Commerce. Eu avalio a realidade da sua empresa, crio a estratégia da campanha e, se for preciso, eu mesma apresento a live.</p></details>
+      <details><summary>Já sou aluna. Onde vejo o meu andamento?</summary><p>Na Área da Aluna, logo acima. Você recebe pelo WhatsApp o link do seu Painel DZAR, que é só seu, e pode abrir quando quiser. Se perdeu o link, é só me pedir.</p></details>
+      <details><summary>Por onde eu começo: Mesa, Consultoria, MD Commerce ou Mentoria?</summary><p>Faça o diagnóstico de vendas acima. Ele mostra o seu ponto de trava e já indica o caminho. Depois é só me chamar no WhatsApp com o resultado.</p></details>
+      <details><summary>Vou precisar postar todo dia?</summary><p>Não. Constância com direção vale mais que volume. Você escolhe o canal que cabe na sua rotina e usa cada conversa para vender melhor.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contato">
+  <div class="in grid">
+    <div class="rv">
+      <h2>Vamos fazer o seu negócio vender?</h2>
+      <p class="lead" style="margin-top:18px">Me conte em que ponto você está. Eu respondo pessoalmente e indico o melhor caminho para você.</p>
+    </div>
+    <div class="ch rv">
+      <a href="https://wa.me/5534991506632?text=Ol%C3%A1%2C%20M%C3%A1rcia!%20Vim%20pelo%20seu%20site." target="_blank" rel="noopener"><b>WhatsApp</b><span>+55 (34) 99150-6632</span></a>
+      <a href="https://www.instagram.com/mdestrategias/" target="_blank" rel="noopener"><b>Instagram</b><span>@mdestrategias</span></a>
+      <a href="mailto:institutomdestrategias@gmail.com"><b>E-mail</b><span>institutomdestrategias@gmail.com</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <span class="brand"><img src="logo.png" alt="">Instituto MD Estratégias</span>
+    <span>Transformando ideias em resultados reais · Márcia Dorneles</span>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/5534991506632?text=Ol%C3%A1%2C%20M%C3%A1rcia!%20Vim%20pelo%20seu%20site." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg><span>Fale comigo</span></a>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const WA='https://wa.me/5534991506632?text=';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=n=>'R$ '+Math.round(n).toLocaleString('pt-BR');
+const $=id=>document.getElementById(id);
+
+const words=["vendas","clientes","condução","resultado"];
+const sw=$('swap');
+if(!reduce){
+  let wi=0,ci=words[0].length,del=true;
+  const tick=()=>{
+    const w=words[wi];
+    if(del){ci--;sw.textContent=w.slice(0,ci);if(ci===0){del=false;wi=(wi+1)%words.length;setTimeout(tick,250)}else setTimeout(tick,55)}
+    else{ci++;sw.textContent=w.slice(0,ci);if(ci===w.length){del=true;setTimeout(tick,2200)}else setTimeout(tick,95)}
+  };
+  setTimeout(tick,2600);
+}
+
+const doses=["Venda não é pressão. Venda é condução.","Curtida não paga conta. Cliente paga.","O que não é medido vira opinião. O que é medido vira decisão.","Não falta ideia. Falta clareza sobre a ideia certa.","Direção é escolher. E escolher também é dizer não.","Posicionamento não é aparecer. É ser lembrada pelo que você resolve.","Ideia guardada não vira resultado. Ideia executada, sim."];
+const dq=$('dq'),dots=$('dots');let di=0,dt;
+dots.innerHTML=doses.map((d,i)=>`<button type="button" aria-label="Frase ${i+1}" aria-current="${i===0}"></button>`).join('');
+const showD=i=>{di=i;dq.classList.add('out');setTimeout(()=>{dq.textContent=doses[i];dq.classList.remove('out')},reduce?0:400);[...dots.children].forEach((b,j)=>b.setAttribute('aria-current',String(j===i)))};
+const auto=()=>{clearInterval(dt);if(!reduce)dt=setInterval(()=>showD((di+1)%doses.length),6000)};
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b){showD([...dots.children].indexOf(b));auto()}});
+auto();
+
+const chats={
+  p:[["in","Oi! Vi seu perfil. Quanto custa a consultoria de imagem?",0],["out","Oi! R$ 890. Posso te mandar o link de pagamento? Só hoje tem desconto!!",0],["in","Hmm… vou pensar e te falo.",0],["out","Mas o desconto acaba hoje, viu? Garante sua vaga!",0],["sys","Juliana visualizou e não respondeu",0]],
+  c:[["in","Oi! Vi seu perfil. Quanto custa a consultoria de imagem?",0],["out","Oi, Juliana! Que bom que você me chamou. Já te passo tudo.",1],["out","Antes, me conta: o que está te incomodando hoje na hora de se vestir?",2],["in","Comecei num emprego novo e sinto que nada que eu visto passa a imagem certa.",0],["out","Entendi. Pelo que você falou, a consultoria resolve justamente isso: montamos juntas um guarda-roupa para o seu novo momento.",3],["out","O pacote completo é R$ 890, em até 3x. Inclui análise de estilo, sessão de compras e guia de looks.",4],["out","Quer que eu reserve um horário para você nesta semana?",5],["in","Quero! Pode ser quinta?",0],["sys","Venda fechada ✓",0]]
+};
+const msgs=$('msgs'),stl=[...document.querySelectorAll('#stepsl li')],verdict=$('verdict'),wstat=$('wstat');
+const bP=$('bP'),bC=$('bC'),convtxt=$('convtxt');
+let runId=0;
+const play=mode=>{
+  const id=++runId;
+  bP.setAttribute('aria-pressed',String(mode==='p'));bC.setAttribute('aria-pressed',String(mode==='c'));
+  convtxt.classList.toggle('pressure',mode==='p');
+  msgs.innerHTML='';stl.forEach(l=>l.classList.remove('on'));verdict.textContent='';wstat.textContent='online';
+  const list=chats[mode];let i=0;
+  const next=()=>{
+    if(id!==runId)return;
+    if(i>=list.length){
+      verdict.textContent=mode==='p'?'Ela não disse “não”. Ela só sumiu. Pressão afasta.':'Ela se sentiu ouvida e decidiu sozinha. Isso é condução.';
+      verdict.style.color=mode==='p'?'#c0392b':'#b8470c';wstat.textContent='online';return;
+    }
+    const [who,txt,s]=list[i];
+    const show=()=>{
+      if(id!==runId)return;
+      const t=msgs.querySelector('.typing');if(t)t.remove();
+      wstat.textContent='online';
+      const d=document.createElement('div');
+      if(who==='sys'){d.className='sys';d.textContent=txt}
+      else{
+        d.className='m '+who;
+        if(s){const e=document.createElement('em');e.textContent='Passo '+s+' · '+stl[s-1].querySelector('b').textContent;d.appendChild(e)}
+        d.appendChild(document.createTextNode(txt));
+        const tm=document.createElement('small');tm.textContent='14:'+String(2+i).padStart(2,'0');d.appendChild(tm);
+      }
+      msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+      if(s)stl[s-1].classList.add('on');
+      i++;setTimeout(next,reduce?0:(who==='sys'?400:1100));
+    };
+    if(!reduce&&who==='in'){
+      wstat.textContent='digitando…';
+      const t=document.createElement('div');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';
+      msgs.appendChild(t);msgs.scrollTop=msgs.scrollHeight;
+      setTimeout(show,900);
+    }else show();
+  };
+  next();
+};
+bP.addEventListener('click',()=>play('p'));bC.addEventListener('click',()=>play('c'));
+if('IntersectionObserver' in window){
+  const convIO=new IntersectionObserver(es=>{if(es[0].isIntersecting){play('c');convIO.disconnect()}},{threshold:.3});
+  convIO.observe(msgs);
+}else play('c');
+
+const pil=[
+  ["Diagnóstico comercial","Antes de qualquer live, eu entendo a realidade da empresa.","Avaliamos juntas o produto ou a marca, o público, os canais que a empresa já usa e como as vendas acontecem hoje.","Uma loja descobre que o público dela compra pelo WhatsApp, e a campanha passa a levar a audiência da live direto para lá."],
+  ["Estratégia da campanha","Cada empresa tem um melhor caminho. Eu direciono qual é.","Definimos o objetivo, a oferta da campanha, o formato, a data e como a venda vai acontecer durante e depois da live.","Para um lançamento: uma live de apresentação, uma condição especial por tempo limitado e um time pronto para atender."],
+  ["Roteiro da live","Live comercial não é improviso. É apresentação com começo, meio e fechamento.","Construo o roteiro: a ordem dos produtos, os argumentos, as respostas para as dúvidas mais comuns e o momento certo de convidar para a compra.","Abrir com a história da marca, apresentar cinco produtos, responder perguntas e fechar com a oferta."],
+  ["Apresentação ao vivo","Se a sua equipe tem vergonha de aparecer, eu faço essa frente.","Eu apresento o produto ou a marca ao vivo, conduzindo a conversa com o público até a compra. Se a empresa preferir apresentar, eu preparo e acompanho quem vai falar.","A dona da marca fica nos bastidores, e eu apresento as peças e respondo o público ao vivo."],
+  ["Fechamento e análise","A campanha não termina quando a live acaba.","Organizamos o atendimento de quem se interessou, a retomada de contato e a leitura dos números para decidir a próxima campanha.","Depois da live: atender quem chamou no WhatsApp, retomar quem não comprou e ver qual produto vendeu mais."]
+];
+const tabs=$('tabs'),panel=$('panel');
+tabs.innerHTML=pil.map((p,i)=>`<button type="button" role="tab" id="t${i}" aria-selected="${i===0}" aria-controls="panel"><i>${i+1}</i>${esc(p[0])}</button>`).join('');
+const showP=i=>{
+  [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',String(j===i)));
+  const p=pil[i];
+  panel.classList.remove('fade');void panel.offsetWidth;panel.classList.add('fade');
+  panel.innerHTML=`<p class="k">${esc(p[1])}</p><p>${esc(p[2])}</p><div class="ex"><small>Na prática</small>${esc(p[3])}</div>`;
+};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showP(+b.id.slice(1))});
+tabs.addEventListener('keydown',e=>{
+  const cur=[...tabs.children].findIndex(b=>b.getAttribute('aria-selected')==='true');let n=null;
+  if(e.key==='ArrowDown'||e.key==='ArrowRight')n=(cur+1)%pil.length;
+  if(e.key==='ArrowUp'||e.key==='ArrowLeft')n=(cur-1+pil.length)%pil.length;
+  if(n!==null){e.preventDefault();showP(n);tabs.children[n].focus()}
+});
+showP(0);
+
+const J=[
+  ["Descoberta","“Como conheço este negócio?”","Redes sociais, indicação, Google, grupos, presencial","Não entender o que você faz","Ser encontrada e comunicar com clareza"],
+  ["Consideração","“Isso é para mim? É confiável?”","Perfil, conteúdos, depoimentos, primeira conversa","Falta de prova e dúvidas sem resposta","Mostrar valor, provas e responder dúvidas"],
+  ["Decisão","“O que estou comprando? Como compro? Vale a pena?”","Conversa no WhatsApp, catálogo, proposta","Preço sem explicação, demora, pagamento difícil","Oferta clara, atendimento rápido, compra simples"],
+  ["Experiência","“Fui bem atendida? Correspondeu ao que eu esperava?”","Entrega, atendimento, uso do produto ou serviço","Entrega diferente do prometido, silêncio depois da venda","Entregar bem, orientar e acompanhar"],
+  ["Continuidade","“Compro de novo? Recomendo para alguém?”","Pós-venda, reposição, novidades","Ser esquecida depois da compra","Manter o relacionamento"]
+];
+const js=$('jsteps'),jc=$('jcard');
+js.innerHTML=J.map((j,i)=>`<button type="button" role="tab" aria-selected="${i===0}"><i>${i+1}</i>${esc(j[0])}</button>`).join('');
+const showJ=i=>{
+  [...js.children].forEach((b,k)=>{b.setAttribute('aria-selected',String(k===i));b.classList.toggle('done',k<i)});
+  js.style.setProperty('--jp',(i/(J.length-1)*100)+'%');
+  const j=J[i];
+  jc.style.animation='none';void jc.offsetWidth;jc.style.animation='';
+  jc.innerHTML=`<div class="q"><small>${i+1}. ${esc(j[0])} · o que ela pensa</small><p>${esc(j[1])}</p></div><div><small>Onde isso acontece</small><p>${esc(j[2])}</p></div><div class="bad"><small>O que pode fazer ela desistir</small><p>${esc(j[3])}</p></div><div class="ok" style="grid-column:1/-1"><small>O que o seu negócio precisa fazer</small><p>${esc(j[4])}</p></div>`;
+};
+js.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showJ([...js.children].indexOf(b))});
+showJ(0);
+
+const R=[1,2,3,4].map(n=>$('r'+n)),O=[1,2,3,4].map(n=>$('o'+n));
+const sim=()=>{
+  const [c,t,v,g]=R.map(r=>+r.value);
+  R.forEach(r=>r.style.setProperty('--v',((r.value-r.min)/(r.max-r.min)*100)+'%'));
+  O[0].textContent=c;O[1].textContent=t+'%';O[2].textContent=brl(v);O[3].textContent='+ '+brl(g);
+  const sales=c*t/100;
+  $('v1').textContent=sales.toLocaleString('pt-BR',{maximumFractionDigits:1});$('v2').textContent=brl(sales*v);
+  const extra=g/v;
+  const moreConv=Math.ceil(extra/(t/100));
+  const newRate=t+extra/c*100;
+  const ok=newRate<=100;
+  $('a1').textContent='+ '+moreConv+' conversas/mês';
+  $('b1').textContent=ok?'fechar '+newRate.toLocaleString('pt-BR',{maximumFractionDigits:newRate<10?1:0})+'% (hoje '+t+'%)':'não é suficiente';
+  $('optB').classList.toggle('win',ok&&newRate<=40);
+  $('optA').classList.toggle('win',!(ok&&newRate<=40));
+  const n=Math.ceil(extra);
+  let ins;
+  if(!ok) ins=`Com ${c} conversas por mês, nem fechando todas você chega lá. Aqui o caminho é <em>atrair mais pessoas certas</em> e conduzir bem cada uma.`;
+  else if(newRate<=40) ins=`Ou você multiplica as conversas por <em>${((c+moreConv)/c).toLocaleString('pt-BR',{maximumFractionDigits:1})}</em>, ou fecha <em>${n} venda${n>1?'s':''} a mais</em> com quem já te procura. Conduzir melhor costuma ser o caminho mais rápido.`;
+  else ins=`Essa meta pede uma taxa de fechamento muito alta. O plano certo combina <em>mais conversas</em> com <em>condução melhor</em>.`;
+  $('ins').innerHTML=ins;
+  $('simcta').href=WA+encodeURIComponent(`Olá, Márcia! Fiz o simulador do seu site: hoje recebo ${c} conversas por mês, fecho ${t}% e meu ticket médio é ${brl(v)}. Quero faturar mais ${brl(g)} por mês. Pode me ajudar?`);
+};
+R.forEach(r=>r.addEventListener('input',sim));sim();
+
+const Q=[
+  ["D","Consigo explicar em uma frase o que eu vendo e para quem."],
+  ["Z","Escolhi um canal principal e sei por que estou nele."],
+  ["A","As pessoas que me procuram já chegam sabendo o que eu resolvo."],
+  ["A","Tenho um roteiro para conduzir a conversa até a compra."],
+  ["A","Volto a falar com quem demonstrou interesse e não comprou."],
+  ["R","Sei quantas clientes ativas tenho e quanto vendi no último mês."]
+];
+const names={D:"Clareza",Z:"Direção",A:"Ação estratégica",R:"Resultado"};
+const rec={
+  D:["Mesa Estratégica","Antes de vender mais, você precisa de clareza sobre o que oferece e para quem. A Mesa Estratégica destrava isso em 3 horas."],
+  Z:["Mesa Estratégica","Você tem algo bom, mas está espalhada. A Mesa Estratégica ajuda a escolher o caminho e cortar o que dispersa."],
+  A:["Mentoria DZAR","Sua trava está na venda: oferta, jornada da cliente, conversa e retomada de contato. É exatamente o que trabalhamos na Mentoria DZAR."],
+  R:["Consultoria de 30 dias","Você já vende, mas não mede. Com acompanhamento diário, a gente organiza seus números e decide com base neles."]
+};
+const quiz=$('quiz');
+let ans=[];
+const renderQ=()=>{
+  const i=ans.length;
+  if(i>=Q.length){renderR();return}
+  quiz.innerHTML=`<div class="prog"><i style="--w:${i/Q.length*100}%"></i></div><p class="qn">Pergunta ${i+1} de ${Q.length} · ${names[Q[i][0]]}</p><p class="qt">${esc(Q[i][1])}</p><div class="ans"><button type="button" data-v="2">Sim, com certeza</button><button type="button" data-v="1">Mais ou menos</button><button type="button" data-v="0">Ainda não</button></div>${i?'<button type="button" class="back" data-b="1">← Voltar</button>':''}`;
+};
+const renderR=()=>{
+  const sc={D:[0,0],Z:[0,0],A:[0,0],R:[0,0]};
+  Q.forEach((q,i)=>{sc[q[0]][0]+=ans[i];sc[q[0]][1]+=2});
+  const pct=k=>Math.round(sc[k][0]/sc[k][1]*100);
+  const keys=["D","Z","A","R"];
+  const low=keys.reduce((a,k)=>pct(k)<pct(a)?k:a,"D");
+  const total=Math.round(ans.reduce((a,b)=>a+b,0)/(Q.length*2)*100);
+  let r=rec[low];
+  if(total<40)r=["Mentoria DZAR","Várias áreas pedem atenção ao mesmo tempo. A Mentoria DZAR trabalha o negócio inteiro, em 6 meses, comigo ao lado."];
+  const head=total===100?'Sua estrutura está forte. Hora de <span>crescer</span>':'Seu ponto de trava: <span>'+esc(names[low])+'</span>';
+  if(total===100)r=["MD Commerce","Sua base está pronta. Hora de uma campanha de vendas: a MD Commerce planeja a estratégia e conduz uma live comercial com a sua empresa."];
+  const msg=`Olá, Márcia! Fiz o diagnóstico de vendas no seu site. Minha pontuação foi ${total}% e meu ponto de trava é ${names[low]}. A recomendação foi: ${r[0]}. Quero conversar!`;
+  quiz.innerHTML=`<div class="prog"><i style="--w:100%"></i></div><p class="qn">Seu resultado · ${total}% de estrutura de vendas</p><p class="rtitle">${head}</p><div class="bars">${keys.map(k=>`<div class="${k===low&&total<100?'low':''}"><span>${esc(names[k])}</span><span><i style="--w:${pct(k)}%"></i></span><b>${pct(k)}%</b></div>`).join('')}</div><p><b>Recomendo: ${esc(r[0])}.</b> <span style="color:var(--mute)">${esc(r[1])}</span></p><div class="row"><a class="btn pri" href="${WA+encodeURIComponent(msg)}" target="_blank" rel="noopener">Enviar meu resultado no WhatsApp</a><button type="button" class="btn ghost" data-r="1">Refazer</button></div>`;
+};
+quiz.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.v){ans.push(+b.dataset.v);renderQ()}
+  else if(b.dataset.b){ans.pop();renderQ()}
+  else if(b.dataset.r){ans=[];renderQ()}
+});
+renderQ();
+
+const rvs=[...document.querySelectorAll('.rv')];
+if(reduce||!('IntersectionObserver' in window)){rvs.forEach(e=>e.classList.add('on'))}
+else{
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+  rvs.forEach((e,i)=>{e.style.transitionDelay=(i%4)*70+'ms';io.observe(e)});
+}
+
+const bar=$('bar');
+const onScroll=()=>{const d=document.documentElement;bar.style.setProperty('--p',(d.scrollTop/((d.scrollHeight-innerHeight)||1)*100).toFixed(1)+'%')};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+document.querySelectorAll('.of').forEach(t=>t.addEventListener('pointermove',e=>{
+  const b=t.getBoundingClientRect();t.style.setProperty('--x',(e.clientX-b.left)+'px');t.style.setProperty('--y',(e.clientY-b.top)+'px');
+}));
+}
+</script>
+</body>
+</html>
